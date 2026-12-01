@@ -1,0 +1,15 @@
+# ClinicPro — public marketing site. Authenticated clinic areas must never be indexed.
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /patients
+Disallow: /appointments
+Disallow: /encounters
+Disallow: /prescriptions
+Disallow: /invoices
+Disallow: /payments
+Disallow: /reports
+Disallow: /admin
+Disallow: /staff
+Disallow: /settings
+Sitemap: /sitemap.xml

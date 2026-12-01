@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "ClinicPro Patient",
+    "slug": "clinicpro-patient",
+    "scheme": "clinicpro-patient",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "locales": { "ar": "./src/i18n/ar.json" },
+    "extra": {
+      "apiUrl": "http://localhost:4000/api/v1"
+    },
+    "android": { "package": "app.clinicpro.patient", "supportsRtl": true },
+    "ios": { "bundleIdentifier": "app.clinicpro.patient", "supportsTablet": true },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "experiments": { "typedRoutes": false }
+  }
+}

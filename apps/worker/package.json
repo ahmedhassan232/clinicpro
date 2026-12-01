@@ -1,0 +1,29 @@
+{
+  "name": "@clinicpro/worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClinicPro background worker (BullMQ): notifications, appointment reminders, no-shows, subscription lifecycle.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "jest --config ./test/jest.config.js --runInBand",
+    "test:cov": "jest --config ./test/jest.config.js --coverage --runInBand",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@clinicpro/config": "workspace:*",
+    "@clinicpro/shared": "workspace:*",
+    "@prisma/client": "5.22.0",
+    "bullmq": "^5.34.0",
+    "ioredis": "^5.4.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "@types/node": "^22.10.2",
+    "@types/jest": "^29.5.14",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5"
+  }
+}

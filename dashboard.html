@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Platform — لوحة المعلومات</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef6ff', 100: '#d9ebff', 200: '#bcdcff', 300: '#8ec6ff',
+              400: '#59a6ff', 500: '#3385fb', 600: '#1d66f0', 700: '#1750dc',
+              800: '#1942b2', 900: '#1a3b8c',
+            },
+            ink: { 500: '#475569', 700: '#334155', 900: '#0f172a' },
+          },
+          fontFamily: { sans: ['system-ui', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    .card { background:#fff; border:1px solid #eef2f7; border-radius:14px; box-shadow:0 1px 2px rgba(15,23,42,.04), 0 8px 24px -16px rgba(15,23,42,.18); }
+    .nav-item { display:flex; align-items:center; gap:10px; border-radius:10px; padding:9px 12px; font-size:13.5px; font-weight:500; color:#475569; transition:background .15s,color .15s; }
+    .nav-item:hover { background:#f8fafc; color:#0f172a; }
+    .nav-item.active { background:#eef6ff; color:#1d66f0; font-weight:700; }
+    .nav-item.active svg { color:#1d66f0; }
+    .table th { font-size:12px; font-weight:600; color:#94a3b8; text-align:right; padding:10px 12px; border-bottom:1px solid #f1f5f9; white-space:nowrap; }
+    .table td { padding:12px; border-bottom:1px solid #f8fafc; font-size:13px; color:#334155; vertical-align:middle; }
+    .table tbody tr:hover { background:#fafcff; }
+    .badge { display:inline-flex; align-items:center; border-radius:999px; padding:2px 9px; font-size:11.5px; font-weight:600; }
+  </style>
+</head>
+<body class="bg-[#f5f7fb] min-h-screen text-ink-900" style="font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif">
+
+<div class="flex min-h-screen">
+
+  <!-- ============ Sidebar (right in RTL) ============ -->
+  <aside class="hidden w-60 shrink-0 flex-col border-s border-slate-200/70 bg-white lg:flex">
+
+    <!-- Brand -->
+    <div class="flex items-center gap-2.5 px-5 py-5">
+      <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+      <div class="leading-tight">
+        <p class="text-[14px] font-bold text-ink-900">Health Platform</p>
+        <p class="text-[10.5px] text-slate-400">نظام إدارة العيادات</p>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-4">
+      <a href="#" class="nav-item active">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span>لوحة المعلومات</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>المرضى</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>المواعيد</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+        <span>الأطباء</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>التقارير</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 4-2V2Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        <span>الفواتير</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+        <span>الصيدلية</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8V3"/><path d="M7.5 14h9"/></svg>
+        <span>المعمل</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>الرسائل</span>
+        <span class="mr-auto rounded-full bg-brand-600 px-1.5 py-0.5 text-[10px] font-bold text-white">6</span>
+      </a>
+      <a href="#" class="nav-item">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></svg>
+        <span>الإعدادات</span>
+      </a>
+    </nav>
+
+    <!-- Support card -->
+    <div class="px-3 pb-4">
+      <div class="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-brand-600 shadow-sm">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-[12px] font-bold text-ink-900">دعم على مدار الساعة</p>
+            <p class="text-[10.5px] text-slate-500" dir="ltr">+1 (555) 123-4567</p>
+          </div>
+        </div>
+        <button class="mt-3 w-full rounded-lg bg-brand-600 py-1.5 text-[12px] font-semibold text-white transition hover:bg-brand-700">تواصل مع الدعم</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <div class="flex min-w-0 flex-1 flex-col">
+
+    <!-- Top bar -->
+    <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200/70 bg-white px-5">
+      <div class="flex items-center gap-3">
+        <button class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100" aria-label="القائمة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="relative hidden w-80 md:block">
+          <input type="search" placeholder="ابحث عن مريض، موعد، طبيب..." class="w-full rounded-lg border border-slate-200 bg-slate-50/70 py-2 pe-9 ps-3.5 text-[13px] text-ink-900 placeholder:text-slate-400 focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-100" />
+          <span class="absolute inset-y-0 end-0 flex items-center pe-3 text-slate-400">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button class="relative flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="absolute -top-1 -end-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white">3</span>
+        </button>
+        <button class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:bg-slate-50">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </button>
+
+        <div class="flex items-center gap-2.5 border-s border-slate-200 ps-3">
+          <div class="text-end leading-tight">
+            <p class="text-[12.5px] font-bold text-ink-900">د. سارة جونسون</p>
+            <p class="text-[10.5px] text-slate-500">مدير النظام</p>
+          </div>
+          <div class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-orange-400 text-[11px] font-bold text-white">SJ</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 px-5 py-6 lg:px-7">
+
+      <!-- Welcome -->
+      <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 class="text-[22px] font-bold tracking-tight text-ink-900">مرحبًا بعودتك، د. سارة جونسون</h1>
+          <p class="mt-1 text-[13px] text-slate-500">إليك ملخص ما يحدث في عيادتك اليوم.</p>
+        </div>
+        <button class="inline-flex items-center gap-2 self-start rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[12px] font-medium text-ink-700 shadow-sm sm:self-auto">
+          <span id="todayDate">16 مايو 2025</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </button>
+      </div>
+
+      <!-- ===== Row 1: KPI cards ===== -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+        <!-- Patients -->
+        <div class="card p-4">
+          <div class="flex items-start gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <p class="text-[12px] text-slate-500">المرضى</p>
+              <p class="text-[22px] font-bold leading-tight text-ink-900">1,248</p>
+              <p class="text-[11px] font-medium text-emerald-600">+12% مقارنة بالشهر الماضي</p>
+            </div>
+          </div>
+          <svg viewBox="0 0 220 42" class="mt-3 h-10 w-full" preserveAspectRatio="none">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity=".22"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 32 C30 32,30 20,60 20 C90 20,90 30,120 30 C150 30,150 14,180 14 C200 14,210 18,220 20 L220 42 L0 42Z" fill="url(#g1)"/>
+            <path d="M0 32 C30 32,30 20,60 20 C90 20,90 30,120 30 C150 30,150 14,180 14 C200 14,210 18,220 20" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Appointments -->
+        <div class="card p-4">
+          <div class="flex items-start gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+            </div>
+            <div>
+              <p class="text-[12px] text-slate-500">المواعيد</p>
+              <p class="text-[22px] font-bold leading-tight text-ink-900">356</p>
+              <p class="text-[11px] font-medium text-emerald-600">+8% مقارنة بالشهر الماضي</p>
+            </div>
+          </div>
+          <svg viewBox="0 0 220 42" class="mt-3 h-10 w-full" preserveAspectRatio="none">
+            <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#14b8a6" stop-opacity=".22"/><stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 22 C30 25,30 30,60 30 C90 30,90 18,120 18 C150 18,150 26,180 26 C200 26,210 22,220 22 L220 42 L0 42Z" fill="url(#g2)"/>
+            <path d="M0 22 C30 25,30 30,60 30 C90 30,90 18,120 18 C150 18,150 26,180 26 C200 26,210 22,220 22" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Doctors -->
+        <div class="card p-4">
+          <div class="flex items-start gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+            </div>
+            <div>
+              <p class="text-[12px] text-slate-500">الأطباء</p>
+              <p class="text-[22px] font-bold leading-tight text-ink-900">28</p>
+              <p class="text-[11px] font-medium text-emerald-600">+2% مقارنة بالشهر الماضي</p>
+            </div>
+          </div>
+          <svg viewBox="0 0 220 42" class="mt-3 h-10 w-full" preserveAspectRatio="none">
+            <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b5cf6" stop-opacity=".22"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 26 C30 26,30 18,60 18 C90 18,90 24,120 24 C150 24,150 16,180 16 C200 16,210 20,220 20 L220 42 L0 42Z" fill="url(#g3)"/>
+            <path d="M0 26 C30 26,30 18,60 18 C90 18,90 24,120 24 C150 24,150 16,180 16 C200 16,210 20,220 20" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Reports -->
+        <div class="card p-4">
+          <div class="flex items-start gap-3">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-500">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            </div>
+            <div>
+              <p class="text-[12px] text-slate-500">التقارير</p>
+              <p class="text-[22px] font-bold leading-tight text-ink-900">842</p>
+              <p class="text-[11px] font-medium text-emerald-600">+15% مقارنة بالشهر الماضي</p>
+            </div>
+          </div>
+          <svg viewBox="0 0 220 42" class="mt-3 h-10 w-full" preserveAspectRatio="none">
+            <defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity=".22"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 28 C30 28,30 22,60 22 C90 22,90 28,120 28 C150 28,150 20,180 20 C200 20,210 24,220 24 L220 42 L0 42Z" fill="url(#g4)"/>
+            <path d="M0 28 C30 28,30 22,60 22 C90 22,90 28,120 28 C150 28,150 20,180 20 C200 20,210 24,220 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ===== Row 2 ===== -->
+      <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+        <!-- Today's Appointments -->
+        <section class="card lg:col-span-4 xl:col-span-4">
+          <div class="flex items-center justify-between px-5 pb-2 pt-5">
+            <h2 class="text-[15px] font-bold text-ink-900">مواعيد اليوم</h2>
+            <a href="#" class="text-[11.5px] font-semibold text-brand-600 hover:underline">عرض الكل</a>
+          </div>
+          <ul class="divide-y divide-slate-100 px-5 pb-4">
+            <li class="flex items-center justify-between gap-2 py-3">
+              <span class="w-14 shrink-0 text-[11px] font-medium text-slate-500" dir="ltr">09:00 ص</span>
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500"></span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-[13px] font-bold text-ink-900">John Smith</p>
+                <p class="truncate text-[11px] text-slate-500">د. سارة جونسون</p>
+              </div>
+              <span class="badge bg-emerald-50 text-emerald-700">مؤكد</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 py-3">
+              <span class="w-14 shrink-0 text-[11px] font-medium text-slate-500" dir="ltr">10:30 ص</span>
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500"></span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-[13px] font-bold text-ink-900">Emily Davis</p>
+                <p class="truncate text-[11px] text-slate-500">د. مايكل تشين</p>
+              </div>
+              <span class="badge bg-emerald-50 text-emerald-700">مؤكد</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 py-3">
+              <span class="w-14 shrink-0 text-[11px] font-medium text-slate-500" dir="ltr">11:30 ص</span>
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-[13px] font-bold text-ink-900">Michael Brown</p>
+                <p class="truncate text-[11px] text-slate-500">د. إيميلي رودريجيز</p>
+              </div>
+              <span class="badge bg-amber-50 text-amber-700">قيد الانتظار</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 py-3">
+              <span class="w-14 shrink-0 text-[11px] font-medium text-slate-500" dir="ltr">02:00 م</span>
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"></span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-[13px] font-bold text-ink-900">Sarah Wilson</p>
+                <p class="truncate text-[11px] text-slate-500">د. جيمس ويلسون</p>
+              </div>
+              <span class="badge bg-emerald-50 text-emerald-700">مؤكد</span>
+            </li>
+            <li class="flex items-center justify-between gap-2 py-3">
+              <span class="w-14 shrink-0 text-[11px] font-medium text-slate-500" dir="ltr">03:30 م</span>
+              <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-[13px] font-bold text-ink-900">David Lee</p>
+                <p class="truncate text-[11px] text-slate-500">د. ليزا طومسون</p>
+              </div>
+              <span class="badge bg-amber-50 text-amber-700">قيد الانتظار</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Appointments Overview -->
+        <section class="card lg:col-span-5 xl:col-span-5">
+          <div class="flex items-center justify-between px-5 pt-5">
+            <h2 class="text-[15px] font-bold text-ink-900">نظرة عامة على المواعيد</h2>
+            <button class="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11.5px] font-medium text-slate-600 hover:bg-slate-50">
+              هذا الأسبوع
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="px-4 pt-3">
+            <svg viewBox="0 0 420 170" class="h-44 w-full overflow-visible" role="img" aria-label="نظرة عامة على المواعيد">
+              <defs><linearGradient id="ovArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity=".18"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>
+              <!-- grid -->
+              <g stroke="#eef2f7" stroke-width="1">
+                <line x1="34" y1="20" x2="405" y2="20"/><line x1="34" y1="58" x2="405" y2="58"/>
+                <line x1="34" y1="96" x2="405" y2="96"/><line x1="34" y1="134" x2="405" y2="134"/>
+              </g>
+              <g font-size="9.5" fill="#94a3b8" text-anchor="end">
+                <text x="28" y="23">100</text><text x="28" y="61">75</text>
+                <text x="28" y="99">50</text><text x="28" y="137">25</text><text x="28" y="152">0</text>
+              </g>
+              <!-- area + line -->
+              <path d="M34 132 C 96 132,96 146,158 146 C 220 146,220 118,282 118 C 344 118,344 96,405 96" fill="none" stroke="none"/>
+              <path d="M34 132 C 96 132,96 146,158 146 C 220 146,220 118,282 118 C 344 118,344 96,405 96 L405 150 L34 150Z" fill="url(#ovArea)"/>
+              <path d="M34 132 C 96 132,96 146,158 146 C 220 146,220 118,282 118 C 344 118,344 96,405 96" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- points -->
+              <g fill="#fff" stroke="#2563eb" stroke-width="2">
+                <circle cx="34" cy="132" r="3.4"/><circle cx="96" cy="132" r="3.4"/><circle cx="158" cy="146" r="3.4"/>
+                <circle cx="220" cy="146" r="3.4"/><circle cx="282" cy="118" r="3.4"/><circle cx="344" cy="118" r="3.4"/><circle cx="405" cy="96" r="3.4"/>
+              </g>
+              <!-- x labels -->
+              <g font-size="9" fill="#94a3b8" text-anchor="middle">
+                <text x="34" y="165">10 مايو</text><text x="96" y="165">11 مايو</text><text x="158" y="165">12 مايو</text>
+                <text x="220" y="165">13 مايو</text><text x="282" y="165">14 مايو</text><text x="344" y="165">15 مايو</text><text x="405" y="165">16 مايو</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="mt-1 grid grid-cols-4 gap-2 border-t border-slate-100 px-5 py-4">
+            <div>
+              <p class="text-[10.5px] text-slate-500">إجمالي المواعيد</p>
+              <p class="mt-0.5 flex items-baseline gap-1 text-[17px] font-bold text-ink-900">356 <span class="text-[10px] font-semibold text-emerald-600">▲ 8%</span></p>
+            </div>
+            <div>
+              <p class="text-[10.5px] text-slate-500">مكتمل</p>
+              <p class="mt-0.5 flex items-baseline gap-1 text-[17px] font-bold text-ink-900">289 <span class="text-[10px] font-semibold text-emerald-600">▲ 10%</span></p>
+            </div>
+            <div>
+              <p class="text-[10.5px] text-slate-500">ملغي</p>
+              <p class="mt-0.5 flex items-baseline gap-1 text-[17px] font-bold text-ink-900">32 <span class="text-[10px] font-semibold text-rose-500">▼ 5%</span></p>
+            </div>
+            <div>
+              <p class="text-[10.5px] text-slate-500">لم يحضر</p>
+              <p class="mt-0.5 flex items-baseline gap-1 text-[17px] font-bold text-ink-900">35 <span class="text-[10px] font-semibold text-rose-500">▼ 3%</span></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="card p-5 lg:col-span-3 xl:col-span-3">
+          <h2 class="mb-3 text-[15px] font-bold text-ink-900">إجراءات سريعة</h2>
+          <div class="space-y-2.5">
+            <a href="#" class="group flex items-center gap-3 rounded-lg border border-slate-100 bg-white px-3 py-2.5 transition hover:border-brand-200 hover:shadow-sm">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-bold text-ink-900">مريض جديد</p>
+                <p class="truncate text-[10.5px] text-slate-500">إضافة مريض جديد للنظام</p>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-slate-300 transition group-hover:text-brand-600" style="transform:scaleX(-1)"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="#" class="group flex items-center gap-3 rounded-lg border border-slate-100 bg-white px-3 py-2.5 transition hover:border-brand-200 hover:shadow-sm">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-bold text-ink-900">حجز موعد</p>
+                <p class="truncate text-[10.5px] text-slate-500">حجز موعد جديد</p>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-slate-300 transition group-hover:text-brand-600" style="transform:scaleX(-1)"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="#" class="group flex items-center gap-3 rounded-lg border border-slate-100 bg-white px-3 py-2.5 transition hover:border-brand-200 hover:shadow-sm">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-bold text-ink-900">رفع تقرير</p>
+                <p class="truncate text-[10.5px] text-slate-500">رفع تقرير طبي</p>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-slate-300 transition group-hover:text-brand-600" style="transform:scaleX(-1)"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a href="#" class="group flex items-center gap-3 rounded-lg border border-slate-100 bg-white px-3 py-2.5 transition hover:border-brand-200 hover:shadow-sm">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-bold text-ink-900">وصفة طبية</p>
+                <p class="truncate text-[10.5px] text-slate-500">إنشاء وصفة جديدة</p>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-slate-300 transition group-hover:text-brand-600" style="transform:scaleX(-1)"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== Row 3 ===== -->
+      <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+        <!-- Recent Patients -->
+        <section class="card overflow-hidden lg:col-span-12 xl:col-span-5">
+          <div class="flex items-center justify-between px-5 py-4">
+            <h2 class="text-[15px] font-bold text-ink-900">أحدث المرضى</h2>
+            <a href="#" class="text-[11.5px] font-semibold text-brand-600 hover:underline">عرض الكل</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="table w-full">
+              <thead>
+                <tr><th>الاسم</th><th>العمر</th><th>النوع</th><th>آخر زيارة</th><th>الهاتف</th><th>الحالة</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="flex items-center gap-2.5"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-amber-100 text-[10px] font-bold text-amber-700">JS</span><span class="font-semibold text-ink-900">John Smith</span></div></td>
+                  <td>45</td><td>ذكر</td><td class="whitespace-nowrap">15 مايو 2025</td>
+                  <td dir="ltr" class="whitespace-nowrap text-right">(555) 123-4567</td>
+                  <td><span class="badge bg-emerald-50 text-emerald-700">نشط</span></td>
+                </tr>
+                <tr>
+                  <td><div class="flex items-center gap-2.5"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-rose-100 text-[10px] font-bold text-rose-700">ED</span><span class="font-semibold text-ink-900">Emily Davis</span></div></td>
+                  <td>32</td><td>أنثى</td><td class="whitespace-nowrap">14 مايو 2025</td>
+                  <td dir="ltr" class="whitespace-nowrap text-right">(555) 234-5678</td>
+                  <td><span class="badge bg-emerald-50 text-emerald-700">نشط</span></td>
+                </tr>
+                <tr>
+                  <td><div class="flex items-center gap-2.5"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-violet-100 text-[10px] font-bold text-violet-700">MB</span><span class="font-semibold text-ink-900">Michael Brown</span></div></td>
+                  <td>28</td><td>ذكر</td><td class="whitespace-nowrap">13 مايو 2025</td>
+                  <td dir="ltr" class="whitespace-nowrap text-right">(555) 345-6789</td>
+                  <td><span class="badge bg-emerald-50 text-emerald-700">نشط</span></td>
+                </tr>
+                <tr>
+                  <td><div class="flex items-center gap-2.5"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-sky-100 text-[10px] font-bold text-sky-700">SW</span><span class="font-semibold text-ink-900">Sarah Wilson</span></div></td>
+                  <td>41</td><td>أنثى</td><td class="whitespace-nowrap">12 مايو 2025</td>
+                  <td dir="ltr" class="whitespace-nowrap text-right">(555) 456-7890</td>
+                  <td><span class="badge bg-emerald-50 text-emerald-700">نشط</span></td>
+                </tr>
+                <tr>
+                  <td><div class="flex items-center gap-2.5"><span class="flex h-7 w-7 items-center justify-center rounded-full bg-teal-100 text-[10px] font-bold text-teal-700">DL</span><span class="font-semibold text-ink-900">David Lee</span></div></td>
+                  <td>36</td><td>ذكر</td><td class="whitespace-nowrap">11 مايو 2025</td>
+                  <td dir="ltr" class="whitespace-nowrap text-right">(555) 567-8901</td>
+                  <td><span class="badge bg-emerald-50 text-emerald-700">نشط</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Doctor Availability -->
+        <section class="card lg:col-span-6 xl:col-span-4">
+          <div class="flex items-center justify-between px-5 py-4">
+            <h2 class="text-[15px] font-bold text-ink-900">أوقات توفر الأطباء</h2>
+            <a href="#" class="text-[11.5px] font-semibold text-brand-600 hover:underline">عرض الكل</a>
+          </div>
+          <ul class="divide-y divide-slate-100 px-5 pb-4">
+            <li class="flex items-center justify-between gap-2 py-2.5">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-200 text-[10px] font-bold text-amber-800">SJ</span>
+                <div class="min-w-0">
+                  <p class="truncate text-[12.5px] font-semibold text-ink-900">د. سارة جونسون</p>
+                  <p class="truncate text-[10.5px] text-slate-500">أمراض قلبية</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge bg-emerald-50 text-emerald-700">متاح</span>
+                <span class="hidden text-[10.5px] text-slate-500 sm:inline" dir="ltr">9:00AM - 5:00PM</span>
+              </div>
+            </li>
+            <li class="flex items-center justify-between gap-2 py-2.5">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-sky-200 text-[10px] font-bold text-sky-800">MC</span>
+                <div class="min-w-0">
+                  <p class="truncate text-[12.5px] font-semibold text-ink-900">د. مايكل تشين</p>
+                  <p class="truncate text-[10.5px] text-slate-500">أمراض عصبية</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge bg-emerald-50 text-emerald-700">متاح</span>
+                <span class="hidden text-[10.5px] text-slate-500 sm:inline" dir="ltr">10:00AM - 6:00PM</span>
+              </div>
+            </li>
+            <li class="flex items-center justify-between gap-2 py-2.5">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-rose-200 text-[10px] font-bold text-rose-800">ER</span>
+                <div class="min-w-0">
+                  <p class="truncate text-[12.5px] font-semibold text-ink-900">د. إيميلي رودريجيز</p>
+                  <p class="truncate text-[10.5px] text-slate-500">طب الأطفال</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge bg-amber-50 text-amber-700">مشغول</span>
+                <span class="hidden text-[10.5px] text-slate-500 sm:inline" dir="ltr">9:00AM - 1:00PM</span>
+              </div>
+            </li>
+            <li class="flex items-center justify-between gap-2 py-2.5">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-violet-200 text-[10px] font-bold text-violet-800">JW</span>
+                <div class="min-w-0">
+                  <p class="truncate text-[12.5px] font-semibold text-ink-900">د. جيمس ويلسون</p>
+                  <p class="truncate text-[10.5px] text-slate-500">جراحة عظام</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge bg-rose-50 text-rose-600">غير متاح</span>
+              </div>
+            </li>
+            <li class="flex items-center justify-between gap-2 py-2.5">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-200 text-[10px] font-bold text-teal-800">LT</span>
+                <div class="min-w-0">
+                  <p class="truncate text-[12.5px] font-semibold text-ink-900">د. ليزا طومسون</p>
+                  <p class="truncate text-[10.5px] text-slate-500">أمراض جلدية</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="badge bg-emerald-50 text-emerald-700">متاح</span>
+                <span class="hidden text-[10.5px] text-slate-500 sm:inline" dir="ltr">11:00AM - 7:00PM</span>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="card p-5 lg:col-span-6 xl:col-span-3">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-[15px] font-bold text-ink-900">النشاط الأخير</h2>
+            <a href="#" class="text-[11.5px] font-semibold text-brand-600 hover:underline">عرض الكل</a>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2.5">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-500">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[12px] font-semibold text-ink-900">تم حجز موعد جديد</p>
+                <p class="truncate text-[10.5px] text-slate-500">John Smith - 16 مايو, 9:00 ص</p>
+              </div>
+              <span class="shrink-0 text-[10px] text-slate-400">منذ دقيقتين</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-500">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5M12 3v12"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[12px] font-semibold text-ink-900">تم رفع تقرير</p>
+                <p class="truncate text-[10.5px] text-slate-500">Emily Davis - تحليل دم</p>
+              </div>
+              <span class="shrink-0 text-[10px] text-slate-400">منذ 15 دقيقة</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-500">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[12px] font-semibold text-ink-900">تم تسجيل مريض جديد</p>
+                <p class="truncate text-[10.5px] text-slate-500">Michael Brown</p>
+              </div>
+              <span class="shrink-0 text-[10px] text-slate-400">منذ ساعة</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-500">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[12px] font-semibold text-ink-900">تم إنشاء وصفة طبية</p>
+                <p class="truncate text-[10.5px] text-slate-500">Sarah Wilson</p>
+              </div>
+              <span class="shrink-0 text-[10px] text-slate-400">منذ ساعتين</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-500">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-[12px] font-semibold text-ink-900">تم استلام دفعة</p>
+                <p class="truncate text-[10.5px] text-slate-500">فاتورة INV-2025-1248</p>
+              </div>
+              <span class="shrink-0 text-[10px] text-slate-400">منذ 3 ساعات</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-6 flex flex-col items-center justify-between gap-2 border-t border-slate-200/70 pt-4 text-[11px] text-slate-400 sm:flex-row">
+        <p>© 2025 Health Platform. جميع الحقوق محفوظة.</p>
+        <div class="flex items-center gap-4">
+          <a href="#" class="hover:text-ink-700">سياسة الخصوصية</a>
+          <a href="#" class="hover:text-ink-700">شروط الخدمة</a>
+          <a href="#" class="hover:text-ink-700">المساعدة</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<script>
+  const d = new Date();
+  document.getElementById('todayDate').textContent =
+    new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }).format(d);
+</script>
+</body>
+</html>

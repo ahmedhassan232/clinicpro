@@ -1,0 +1,42 @@
+{
+  "name": "clinicpro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ClinicPro \u2014 Multi-Tenant SaaS Clinic Management System for Egypt",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @clinicpro/api start:dev",
+    "dev:web": "pnpm --filter @clinicpro/web dev",
+    "build": "pnpm -r build",
+    "build:api": "pnpm --filter @clinicpro/api build",
+    "build:web": "pnpm --filter @clinicpro/web build",
+    "start": "pnpm --filter @clinicpro/api start:prod",
+    "db:generate": "pnpm --filter @clinicpro/api prisma:generate",
+    "db:migrate": "pnpm --filter @clinicpro/api prisma:migrate",
+    "db:seed": "pnpm --filter @clinicpro/api prisma:seed",
+    "db:push": "pnpm --filter @clinicpro/api prisma:push",
+    "test": "pnpm --filter @clinicpro/api test",
+    "test:e2e": "pnpm --filter @clinicpro/api test:e2e",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "build:worker": "pnpm --filter @clinicpro/worker build",
+    "start:worker": "pnpm --filter @clinicpro/worker start",
+    "test:worker": "pnpm --filter @clinicpro/worker test",
+    "db:deploy": "pnpm exec prisma migrate deploy --schema prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "prisma": "5.22.0",
+    "@prisma/client": "5.22.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@types/react": "18.3.32",
+      "@types/react-dom": "18.3.7"
+    }
+  }
+}

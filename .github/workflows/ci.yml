@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '9.12.0'
+  DATABASE_URL: postgresql://clinicpro:clinicpro@localhost:5432/clinicpro_test?schema=public
+  TEST_DATABASE_URL: postgresql://clinicpro:clinicpro@localhost:5432/clinicpro_test?schema=public
+  REDIS_URL: redis://localhost:6379
+  JWT_ACCESS_SECRET: ci_access_secret_please_change_0123456789
+  JWT_REFRESH_SECRET: ci_refresh_secret_please_change_0123456789
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: clinicpro
+          POSTGRES_PASSWORD: clinicpro
+          POSTGRES_DB: clinicpro_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U clinicpro" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared packages
+        run: pnpm -r --filter './packages/*' build
+
+      - name: Generate Prisma client
+        run: pnpm exec prisma generate --schema prisma/schema.prisma
+
+      - name: Apply migrations to the test database
+        run: pnpm exec prisma migrate deploy --schema prisma/schema.prisma
+
+      - name: Seed permissions, plans and the Super Admin
+        run: pnpm db:seed
+        env:
+          SUPER_ADMIN_EMAIL: test-super@clinicpro.test
+          SUPER_ADMIN_PASSWORD: SuperTest@12345
+
+      - name: Typecheck (api, worker, web)
+        run: |
+          pnpm --filter @clinicpro/api typecheck
+          pnpm --filter @clinicpro/worker typecheck
+          pnpm --filter @clinicpro/web exec tsc --noEmit
+
+      - name: Unit tests (api + worker)
+        run: |
+          pnpm --filter @clinicpro/api test
+          pnpm --filter @clinicpro/worker test
+
+      - name: API integration & e2e suite
+        run: pnpm --filter @clinicpro/api test:e2e
+
+      - name: Build API, worker and web
+        run: |
+          pnpm --filter @clinicpro/api build
+          pnpm --filter @clinicpro/worker build
+          pnpm --filter @clinicpro/web build

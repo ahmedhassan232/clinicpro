@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [
+      "node",
+      "jest"
+    ],
+    "rootDir": "..",
+    "isolatedModules": true
+  },
+  "include": [
+    "../src",
+    "../test"
+  ]
+}

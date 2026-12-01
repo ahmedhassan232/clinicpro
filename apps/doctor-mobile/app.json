@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "ClinicPro Doctor",
+    "slug": "clinicpro-doctor",
+    "scheme": "clinicpro-doctor",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "locales": {
+      "ar": "./src/i18n/ar.json"
+    },
+    "extra": {
+      "apiUrl": "http://localhost:4000/api/v1"
+    },
+    "android": {
+      "package": "app.clinicpro.doctor",
+      "supportsRtl": true
+    },
+    "ios": {
+      "bundleIdentifier": "app.clinicpro.doctor",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
